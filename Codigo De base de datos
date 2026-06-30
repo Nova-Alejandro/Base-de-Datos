@@ -1,0 +1,33 @@
+-- Primera consulta:
+SELECT nombre, count(m.id_estudiante) 
+from matriculas m INNER JOIN estudiantes e
+ON m.id_estudiante = e.id
+GROUP BY (e.id) ORDER BY COUNT(m.id_estudiante)DESC
+
+INSERT INTO matriculas (id_estudiante, id_materia, periodo_academico)
+VALUES
+(1, 3, '2026-1');
+
+-- segunda consulta
+SELECT nombre, count(ma.id_profesor)
+from materias ma INNER JOIN profesores p
+on ma.id_profesor = p.id
+GROUP BY (p.id) ORDER BY COUNT (nombre) DESC
+
+-- tercera consuta
+SELECT e.nombre, 
+		m.periodo_academico,
+COUNT(m.id_estudiante) AS Cantidad_estudiantes
+FROM matriculas m 
+INNER JOIN estudiantes e
+on m.id_estudiante = e.id
+INNER JOIN materias ma
+on m.id_materia = ma.id
+GROUP BY (e.nombre,m.periodo_academico) ORDER BY COUNT (nombre) DESC
+
+-- cuarta consulta
+select nombre_materia, AVG(notas)
+from matriculas m
+INNER JOIN materias ma
+on m.id_materia = ma.id
+GROUP BY (nombre_materia )
